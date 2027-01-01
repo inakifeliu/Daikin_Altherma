@@ -57,7 +57,7 @@ At startup the integration finds everything the adapter offers, and only creates
 
 | Heating and cooling | Hot water |
 |---|---|
-| <img src="https://raw.githubusercontent.com/inakifeliu/Daikin_Altherma/main/docs/images/heating-en.png" alt="Heating device page"> | <img src="IMG/hot-water-en.png" alt="Hot water device page"> |
+| <img src="https://raw.githubusercontent.com/inakifeliu/Daikin_Altherma/main/docs/images/heating-en.png" alt="Heating device page"> | <img src="https://raw.githubusercontent.com/inakifeliu/Daikin_Altherma/main/docs/images/hot-water-en.png" alt="Hot water device page"> |
 
 | Device | Entities |
 |---|---|
@@ -133,7 +133,7 @@ En arrencar, la integració busca tot el que ofereix l'adaptador i només crea l
 
 | Calefacció i refrigeració | Aigua calenta |
 |---|---|
-| <img src="https://raw.githubusercontent.com/inakifeliu/Daikin_Altherma/main/docs/images/heating-ca.png" alt="Pàgina del dispositiu de climatització"> | <img src="IMG/hot-water-ca.png" alt="Pàgina del dispositiu d'aigua calenta"> |
+| <img src="https://raw.githubusercontent.com/inakifeliu/Daikin_Altherma/main/docs/images/heating-ca.png" alt="Pàgina del dispositiu de climatització"> | <img src="https://raw.githubusercontent.com/inakifeliu/Daikin_Altherma/main/docs/images/hot-water-ca.png" alt="Pàgina del dispositiu d'aigua calenta"> |
 
 | Dispositiu | Entitats |
 |---|---|
