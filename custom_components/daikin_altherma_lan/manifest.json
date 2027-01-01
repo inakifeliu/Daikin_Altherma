@@ -1,0 +1,14 @@
+{
+  "domain": "daikin_altherma_lan",
+  "name": "Daikin Altherma LAN",
+  "categories": ["climate.heat_pumps_air_conditioning", "climate.water_heaters"],
+  "codeowners": ["@inakifeliu"],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "documentation": "https://github.com/inakifeliu/Daikin_Altherma",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/inakifeliu/Daikin_Altherma/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

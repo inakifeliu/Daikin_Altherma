@@ -1,0 +1,232 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaptador LAN Daikin Altherma",
+        "description": "Adreça IP o nom de l'adaptador BRP069A61/A62.",
+        "data": {
+          "host": "Host"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No es pot connectar amb l'adaptador. Comprova la IP i que el port 80 sigui accessible."
+    },
+    "abort": {
+      "already_configured": "Aquest adaptador ja està configurat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcions",
+        "data": {
+          "scan_interval": "Interval de lectura (segons)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "indoor_temperature": {
+        "name": "Temperatura interior"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura exterior"
+      },
+      "leaving_water_temperature": {
+        "name": "Temperatura d'impulsió"
+      },
+      "lwt_target_heating": {
+        "name": "Consigna d'impulsió calefacció"
+      },
+      "lwt_target_cooling": {
+        "name": "Consigna d'impulsió refrigeració"
+      },
+      "lwt_target_auto": {
+        "name": "Consigna d'impulsió auto"
+      },
+      "operation_mode_current": {
+        "name": "Mode d'operació actual"
+      },
+      "weather_dependent_state": {
+        "name": "Dependència climàtica"
+      },
+      "control_mode": {
+        "name": "Mode de control"
+      },
+      "error_code": {
+        "name": "Codi d'error"
+      },
+      "indoor_software": {
+        "name": "Software unitat interior"
+      },
+      "indoor_settings": {
+        "name": "Configuració unitat interior"
+      },
+      "outdoor_software": {
+        "name": "Software unitat exterior"
+      },
+      "remocon_software": {
+        "name": "Software del controlador"
+      },
+      "remocon_settings": {
+        "name": "Configuració del controlador"
+      },
+      "energy_heating_today": {
+        "name": "Energia calefacció avui"
+      },
+      "energy_heating_this_year": {
+        "name": "Energia calefacció aquest any"
+      },
+      "energy_cooling_today": {
+        "name": "Energia refrigeració avui"
+      },
+      "energy_cooling_this_year": {
+        "name": "Energia refrigeració aquest any"
+      },
+      "tank_temperature": {
+        "name": "Temperatura del dipòsit"
+      },
+      "dhw_setpoint": {
+        "name": "Consigna ACS"
+      },
+      "dhw_control_mode": {
+        "name": "Mode de control ACS"
+      },
+      "dhw_next_schedule": {
+        "name": "Proper canvi programat"
+      },
+      "dhw_error_code": {
+        "name": "Codi d'error"
+      },
+      "ip_address": {
+        "name": "Adreça IP"
+      },
+      "p1p2_rx_errors": {
+        "name": "Errors de recepció P1P2"
+      },
+      "p1p2_tx_errors": {
+        "name": "Errors de transmissió P1P2"
+      },
+      "websocket_disconnects": {
+        "name": "Desconnexions del núvol"
+      },
+      "gateway_error_code": {
+        "name": "Codi d'error"
+      },
+      "gateway_time": {
+        "name": "Rellotge de l'adaptador"
+      }
+    },
+    "binary_sensor": {
+      "error": {
+        "name": "Error"
+      },
+      "active": {
+        "name": "Actiu"
+      },
+      "warning": {
+        "name": "Avís"
+      },
+      "emergency": {
+        "name": "Emergència"
+      },
+      "installer_mode": {
+        "name": "Mode instal·lador"
+      },
+      "holiday_mode": {
+        "name": "Mode vacances"
+      },
+      "target_overruled": {
+        "name": "Consigna sobreescrita"
+      },
+      "dhw_error": {
+        "name": "Error"
+      },
+      "dhw_active": {
+        "name": "Escalfant dipòsit"
+      },
+      "dhw_reheat": {
+        "name": "Recalfament"
+      },
+      "dhw_warning": {
+        "name": "Avís"
+      },
+      "dhw_emergency": {
+        "name": "Emergència"
+      },
+      "dhw_installer_mode": {
+        "name": "Mode instal·lador"
+      },
+      "dhw_holiday_mode": {
+        "name": "Mode vacances"
+      },
+      "dhw_target_overruled": {
+        "name": "Consigna sobreescrita"
+      },
+      "dhw_weather_dependent": {
+        "name": "Dependència climàtica"
+      },
+      "gateway_error": {
+        "name": "Error de l'adaptador"
+      }
+    },
+    "climate": {
+      "space_heating": {
+        "name": "Climatització"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "ACS"
+      }
+    },
+    "number": {
+      "lwt_offset_heating": {
+        "name": "Desplaçament impulsió calefacció"
+      },
+      "lwt_offset_cooling": {
+        "name": "Desplaçament impulsió refrigeració"
+      },
+      "lwt_offset_auto": {
+        "name": "Desplaçament impulsió auto"
+      }
+    },
+    "switch": {
+      "dhw_powerful": {
+        "name": "Powerful (escalfament ràpid)"
+      },
+      "holiday": {
+        "name": "Mode vacances"
+      },
+      "child_lock": {
+        "name": "Bloqueig infantil"
+      }
+    },
+    "select": {
+      "dhw_schedule": {
+        "name": "Programa actiu",
+        "state": {
+          "program_1": "Programa 1",
+          "program_2": "Programa 2",
+          "program_3": "Programa 3",
+          "program_4": "Programa 4"
+        }
+      }
+    },
+    "date": {
+      "holiday_start": {
+        "name": "Inici vacances"
+      },
+      "holiday_end": {
+        "name": "Fi vacances"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Reiniciar adaptador"
+      }
+    }
+  }
+}

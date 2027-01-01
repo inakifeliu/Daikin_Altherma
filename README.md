@@ -1,0 +1,54 @@
+# Daikin Altherma LAN
+
+Integració local de Home Assistant per a bombes de calor Daikin Altherma amb adaptador LAN **BRP069A61** o **BRP069A62**. Llegeix i controla la màquina directament per la xarxa de casa, sense passar pel núvol.
+
+> **In English:** local Home Assistant integration for Daikin Altherma heat pumps with a BRP069A61/A62 LAN adapter. It discovers everything the adapter exposes and talks to it directly over your network, without the cloud. The interface is available in English and Catalan.
+
+Projecte independent, sense cap relació amb Daikin. Provat amb una EHVX16S26CB9W i un BRP069A61 amb software 436CC180000.
+
+<!-- ha-marketplace:exclude-start -->
+## Instal·lació
+
+Cal Home Assistant 2024.12 o posterior.
+
+[![Obre el repositori al Marketplace de Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=inakifeliu&repository=Daikin_Altherma&category=integration)
+
+O bé manualment, a Home Assistant 2026.11 o posterior:
+
+1. Ves a *Configuració → Marketplace → Afegeix des d'un enllaç* (*Add from link*).
+2. Enganxa-hi `https://github.com/inakifeliu/Daikin_Altherma` i instal·la-la. Cal tenir un compte de GitHub connectat.
+
+Amb Home Assistant 2026.10 o anterior, afegeix-la a HACS com a repositori personalitzat de tipus *Integració*.
+<!-- ha-marketplace:exclude-end -->
+
+## Configuració
+
+Ves a *Configuració → Dispositius i serveis → Afegeix integració → Daikin Altherma LAN* i escriu la IP de l'adaptador. Convé reservar-li una IP fixa al router.
+
+L'interval de lectura és de 30 segons i es pot canviar a les opcions de la integració (entre 10 i 600).
+
+## Dispositius i entitats
+
+En arrencar, la integració recorre tot el que ofereix l'adaptador i només crea les entitats que existeixen a la teva màquina.
+
+| Dispositiu | Entitats |
+|---|---|
+| Climatització | Control de clima (apagat, calefacció, refrigeració, auto), temperatures interior, exterior i d'impulsió, consignes i desplaçaments d'impulsió, mode de control, codi d'error, versions de software i estats (error, actiu, avís, emergència, vacances) |
+| Aigua calenta | Escalfador d'aigua, temperatura del dipòsit, mode Powerful, programa actiu, proper canvi programat i estats |
+| Adaptador | Adreça IP, errors de comunicació P1P2, desconnexions i codi d'error |
+
+Els sensors d'energia només es creen si l'adaptador té dades de consum. Algunes màquines no en donen.
+
+Aquestes entitats estan desactivades per defecte perquè no s'ha confirmat que tots els adaptadors acceptin l'ordre: mode vacances i les seves dates, bloqueig infantil i reinici de l'adaptador. El rellotge de l'adaptador també ho està, perquè canvia a cada lectura.
+
+## Control per temperatura d'impulsió
+
+Si la màquina treballa per temperatura d'impulsió (*LWT control*), l'adaptador no ofereix cap consigna d'ambient. En aquest cas el control de clima no mostra temperatura objectiu i la corba s'ajusta amb els números de desplaçament (de −10 a +10 °C).
+
+## Problemes
+
+Obre una [incidència](https://github.com/inakifeliu/Daikin_Altherma/issues) i adjunta-hi els diagnòstics de la integració. El PIN i les dades de xarxa hi surten ocults.
+
+## Llicència
+
+[MIT](LICENSE)

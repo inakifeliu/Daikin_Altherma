@@ -1,0 +1,232 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Daikin Altherma LAN adapter",
+        "description": "IP address or hostname of the BRP069A61/A62 adapter.",
+        "data": {
+          "host": "Host"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the adapter. Check the IP and that port 80 is reachable."
+    },
+    "abort": {
+      "already_configured": "This adapter is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "indoor_temperature": {
+        "name": "Indoor temperature"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "leaving_water_temperature": {
+        "name": "Leaving water temperature"
+      },
+      "lwt_target_heating": {
+        "name": "Leaving water setpoint heating"
+      },
+      "lwt_target_cooling": {
+        "name": "Leaving water setpoint cooling"
+      },
+      "lwt_target_auto": {
+        "name": "Leaving water setpoint auto"
+      },
+      "operation_mode_current": {
+        "name": "Current operation mode"
+      },
+      "weather_dependent_state": {
+        "name": "Weather dependent"
+      },
+      "control_mode": {
+        "name": "Control mode"
+      },
+      "error_code": {
+        "name": "Error code"
+      },
+      "indoor_software": {
+        "name": "Indoor unit software"
+      },
+      "indoor_settings": {
+        "name": "Indoor unit settings"
+      },
+      "outdoor_software": {
+        "name": "Outdoor unit software"
+      },
+      "remocon_software": {
+        "name": "User interface software"
+      },
+      "remocon_settings": {
+        "name": "User interface settings"
+      },
+      "energy_heating_today": {
+        "name": "Heating energy today"
+      },
+      "energy_heating_this_year": {
+        "name": "Heating energy this year"
+      },
+      "energy_cooling_today": {
+        "name": "Cooling energy today"
+      },
+      "energy_cooling_this_year": {
+        "name": "Cooling energy this year"
+      },
+      "tank_temperature": {
+        "name": "Tank temperature"
+      },
+      "dhw_setpoint": {
+        "name": "Hot water setpoint"
+      },
+      "dhw_control_mode": {
+        "name": "Hot water control mode"
+      },
+      "dhw_next_schedule": {
+        "name": "Next scheduled change"
+      },
+      "dhw_error_code": {
+        "name": "Error code"
+      },
+      "ip_address": {
+        "name": "IP address"
+      },
+      "p1p2_rx_errors": {
+        "name": "P1P2 receive errors"
+      },
+      "p1p2_tx_errors": {
+        "name": "P1P2 transmit errors"
+      },
+      "websocket_disconnects": {
+        "name": "Cloud disconnects"
+      },
+      "gateway_error_code": {
+        "name": "Error code"
+      },
+      "gateway_time": {
+        "name": "Adapter clock"
+      }
+    },
+    "binary_sensor": {
+      "error": {
+        "name": "Error"
+      },
+      "active": {
+        "name": "Active"
+      },
+      "warning": {
+        "name": "Warning"
+      },
+      "emergency": {
+        "name": "Emergency"
+      },
+      "installer_mode": {
+        "name": "Installer mode"
+      },
+      "holiday_mode": {
+        "name": "Holiday mode"
+      },
+      "target_overruled": {
+        "name": "Setpoint overruled"
+      },
+      "dhw_error": {
+        "name": "Error"
+      },
+      "dhw_active": {
+        "name": "Heating tank"
+      },
+      "dhw_reheat": {
+        "name": "Reheat"
+      },
+      "dhw_warning": {
+        "name": "Warning"
+      },
+      "dhw_emergency": {
+        "name": "Emergency"
+      },
+      "dhw_installer_mode": {
+        "name": "Installer mode"
+      },
+      "dhw_holiday_mode": {
+        "name": "Holiday mode"
+      },
+      "dhw_target_overruled": {
+        "name": "Setpoint overruled"
+      },
+      "dhw_weather_dependent": {
+        "name": "Weather dependent"
+      },
+      "gateway_error": {
+        "name": "Adapter error"
+      }
+    },
+    "climate": {
+      "space_heating": {
+        "name": "Space heating"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "Hot water"
+      }
+    },
+    "number": {
+      "lwt_offset_heating": {
+        "name": "Leaving water offset heating"
+      },
+      "lwt_offset_cooling": {
+        "name": "Leaving water offset cooling"
+      },
+      "lwt_offset_auto": {
+        "name": "Leaving water offset auto"
+      }
+    },
+    "switch": {
+      "dhw_powerful": {
+        "name": "Powerful"
+      },
+      "holiday": {
+        "name": "Holiday mode"
+      },
+      "child_lock": {
+        "name": "Child lock"
+      }
+    },
+    "select": {
+      "dhw_schedule": {
+        "name": "Active schedule",
+        "state": {
+          "program_1": "Program 1",
+          "program_2": "Program 2",
+          "program_3": "Program 3",
+          "program_4": "Program 4"
+        }
+      }
+    },
+    "date": {
+      "holiday_start": {
+        "name": "Holiday start"
+      },
+      "holiday_end": {
+        "name": "Holiday end"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Restart adapter"
+      }
+    }
+  }
+}
