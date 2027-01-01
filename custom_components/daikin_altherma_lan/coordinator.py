@@ -44,6 +44,7 @@ class AlthermaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.units: dict[str, str] = {}
         self.paths: list[str] = []
         self.device_info_raw: dict[str, Any] = {}
+        self.adapter_device_id: str | None = None
 
     async def _async_setup(self) -> None:
         try:

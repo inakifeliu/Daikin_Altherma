@@ -1,4 +1,4 @@
-"""Active DHW schedule program."""
+"""Heating/cooling operation mode and active DHW schedule program."""
 
 from __future__ import annotations
 
@@ -14,15 +14,41 @@ from .schedule import parse_programs
 
 ACTIVE = "Schedule/Active"
 LIST = "Schedule/List/Heating"
+MODE = "Operation/OperationMode"
 
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: AlthermaConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     coordinator = entry.runtime_data
+    entities: list[SelectEntity] = []
+    unit = coordinator.heating_unit
+    if unit is not None and coordinator.has(f"{unit}/{MODE}"):
+        entities.append(AlthermaModeSelect(coordinator, unit))
     unit = coordinator.dhw_unit
     if unit is not None and coordinator.has(f"{unit}/{ACTIVE}") and coordinator.has(f"{unit}/{LIST}"):
-        async_add_entities([AlthermaScheduleSelect(coordinator, unit)])
+        entities.append(AlthermaScheduleSelect(coordinator, unit))
+    async_add_entities(entities)
+
+
+class AlthermaModeSelect(AlthermaEntity, SelectEntity):
+    """Heating, cooling or auto. Changing it never turns the unit on or off."""
+
+    _attr_translation_key = "operation_mode"
+    _attr_icon = "mdi:sun-snowflake-variant"
+
+    def __init__(self, coordinator: AlthermaCoordinator, unit: str) -> None:
+        super().__init__(coordinator, unit, "operation_mode")
+        modes = coordinator.profile(unit).get("Operation", {}).get("OperationMode")
+        self._attr_options = list(modes or ["heating", "cooling", "auto"])
+
+    @property
+    def current_option(self) -> str | None:
+        mode = self.val(MODE)
+        return mode if mode in self.options else None
+
+    async def async_select_option(self, option: str) -> None:
+        await self.coordinator.async_write(f"{self.unit}/{MODE}", option)
 
 
 class AlthermaScheduleSelect(AlthermaEntity, SelectEntity):

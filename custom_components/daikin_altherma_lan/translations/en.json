@@ -194,6 +194,9 @@
       }
     },
     "switch": {
+      "power": {
+        "name": "Power"
+      },
       "dhw_powerful": {
         "name": "Powerful"
       },
@@ -205,6 +208,14 @@
       }
     },
     "select": {
+      "operation_mode": {
+        "name": "Operation mode",
+        "state": {
+          "heating": "Heating",
+          "cooling": "Cooling",
+          "auto": "Auto"
+        }
+      },
       "dhw_schedule": {
         "name": "Active schedule",
         "state": {

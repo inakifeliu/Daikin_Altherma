@@ -30,12 +30,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: AlthermaConfigEntry) -> 
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
 
-    # Register the adapter first so the unit devices can reference it via_device
+    # Register the adapter first so the unit devices can link to it
     if coordinator.adapter_unit is not None:
-        dr.async_get(hass).async_get_or_create(
+        adapter = dr.async_get(hass).async_get_or_create(
             config_entry_id=entry.entry_id,
             **unit_device_info(coordinator, coordinator.adapter_unit),
         )
+        coordinator.adapter_device_id = adapter.id
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload))

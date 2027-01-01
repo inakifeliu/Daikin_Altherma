@@ -1,4 +1,4 @@
-"""Switches: DHW powerful, holiday mode and child lock."""
+"""Switches: heating/cooling power, DHW powerful, holiday mode and child lock."""
 
 from __future__ import annotations
 
@@ -18,9 +18,15 @@ from .entity import DHW, HEATING, AlthermaEntity, as_bool, unit_of
 class AlthermaSwitchDescription(SwitchEntityDescription):
     unit_kind: str
     path: str
+    on_value: Any = 1
+    off_value: Any = 0
 
 
 SWITCHES: tuple[AlthermaSwitchDescription, ...] = (
+    AlthermaSwitchDescription(
+        key="power", translation_key="power", unit_kind=HEATING, path="Operation/Power",
+        on_value="on", off_value="standby", icon="mdi:power",
+    ),
     AlthermaSwitchDescription(
         key="dhw_powerful", translation_key="dhw_powerful", unit_kind=DHW, path="Operation/Powerful"
     ),
@@ -60,7 +66,11 @@ class AlthermaSwitch(AlthermaEntity, SwitchEntity):
         return as_bool(self.val(self.entity_description.path))
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        await self.coordinator.async_write(f"{self.unit}/{self.entity_description.path}", 1)
+        await self.coordinator.async_write(
+            f"{self.unit}/{self.entity_description.path}", self.entity_description.on_value
+        )
 
     async def async_turn_off(self, **kwargs: Any) -> None:
-        await self.coordinator.async_write(f"{self.unit}/{self.entity_description.path}", 0)
+        await self.coordinator.async_write(
+            f"{self.unit}/{self.entity_description.path}", self.entity_description.off_value
+        )

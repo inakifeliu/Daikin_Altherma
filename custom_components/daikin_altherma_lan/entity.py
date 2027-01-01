@@ -32,12 +32,11 @@ def unit_device_info(coordinator: AlthermaCoordinator, unit: str) -> DeviceInfo:
     """One HA device per adapter unit: gateway, space heating and DHW tank."""
     uid = coordinator.config_entry.unique_id
     function = coordinator.units.get(unit, "")
-    gateway_id = (DOMAIN, f"{uid}_{coordinator.adapter_unit}")
     raw = coordinator.device_info_raw
 
     if function == FUNC_ADAPTER:
         return DeviceInfo(
-            identifiers={gateway_id},
+            identifiers={(DOMAIN, f"{uid}_{unit}")},
             name="Daikin LAN Adapter",
             manufacturer=raw.get("man", "Daikin"),
             model=raw.get("mod"),
@@ -56,7 +55,7 @@ def unit_device_info(coordinator: AlthermaCoordinator, unit: str) -> DeviceInfo:
         model=coordinator.value(f"{unit}/UnitInfo/ModelNumber"),
         sw_version=coordinator.value(f"{unit}/UnitInfo/Version/IndoorSoftware"),
         serial_number=serial if serial and serial != "--" else None,
-        via_device=gateway_id,
+        via_device_id=coordinator.adapter_device_id,
     )
 
 

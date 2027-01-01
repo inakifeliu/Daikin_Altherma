@@ -194,6 +194,9 @@
       }
     },
     "switch": {
+      "power": {
+        "name": "Engegar/parar"
+      },
       "dhw_powerful": {
         "name": "Powerful (escalfament ràpid)"
       },
@@ -205,6 +208,14 @@
       }
     },
     "select": {
+      "operation_mode": {
+        "name": "Mode d'operació",
+        "state": {
+          "heating": "Calefacció",
+          "cooling": "Refrigeració",
+          "auto": "Automàtic"
+        }
+      },
       "dhw_schedule": {
         "name": "Programa actiu",
         "state": {

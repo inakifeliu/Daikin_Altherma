@@ -9,7 +9,7 @@ Projecte independent, sense cap relació amb Daikin. Provat amb una EHVX16S26CB9
 <!-- ha-marketplace:exclude-start -->
 ## Instal·lació
 
-Cal Home Assistant 2024.12 o posterior.
+Cal Home Assistant 2026.8 o posterior.
 
 [![Obre el repositori al Marketplace de Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=inakifeliu&repository=Daikin_Altherma&category=integration)
 
@@ -18,7 +18,7 @@ O bé manualment, a Home Assistant 2026.11 o posterior:
 1. Ves a *Configuració → Marketplace → Afegeix des d'un enllaç* (*Add from link*).
 2. Enganxa-hi `https://github.com/inakifeliu/Daikin_Altherma` i instal·la-la. Cal tenir un compte de GitHub connectat.
 
-Amb Home Assistant 2026.10 o anterior, afegeix-la a HACS com a repositori personalitzat de tipus *Integració*.
+Amb Home Assistant de 2026.8 a 2026.10, afegeix-la a HACS com a repositori personalitzat de tipus *Integració*.
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuració
@@ -33,7 +33,7 @@ En arrencar, la integració recorre tot el que ofereix l'adaptador i només crea
 
 | Dispositiu | Entitats |
 |---|---|
-| Climatització | Control de clima (apagat, calefacció, refrigeració, auto), temperatures interior, exterior i d'impulsió, consignes i desplaçaments d'impulsió, mode de control, codi d'error, versions de software i estats (error, actiu, avís, emergència, vacances) |
+| Climatització | Selector de mode (calefacció, refrigeració, auto), interruptor per engegar i parar, control de clima que ho combina tot, temperatures interior, exterior i d'impulsió, consignes i desplaçaments d'impulsió, mode de control, codi d'error, versions de software i estats (error, actiu, avís, emergència, vacances) |
 | Aigua calenta | Escalfador d'aigua, temperatura del dipòsit, mode Powerful, programa actiu, proper canvi programat i estats |
 | Adaptador | Adreça IP, errors de comunicació P1P2, desconnexions i codi d'error |
 
