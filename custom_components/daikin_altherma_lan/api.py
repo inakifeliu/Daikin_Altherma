@@ -24,7 +24,8 @@ OP_RETRIEVE = 2
 OP_UPDATE = 3
 
 RSC_OK = (2000, 2001, 2004)
-RSC_NOT_FOUND = 4004
+# The container does not exist or is empty, or the adapter denies access to it
+RSC_ABSENT = (4004, 4103)
 
 
 class AlthermaError(Exception):
@@ -78,9 +79,9 @@ class AlthermaClient:
                 rqi = uuid4().hex[:10]
                 body = {"m2m:rqp": {"fr": "/ha", "rqi": rqi, "op": op, "to": to, **extra}}
                 try:
-                    ws = await self._ensure_connected()
-                    await ws.send_str(json.dumps(body))
                     async with asyncio.timeout(REQUEST_TIMEOUT):
+                        ws = await self._ensure_connected()
+                        await ws.send_str(json.dumps(body))
                         while True:
                             msg = await ws.receive()
                             if msg.type != aiohttp.WSMsgType.TEXT or not msg.data:
@@ -90,18 +91,20 @@ class AlthermaClient:
                             if rsp.get("rqi") == rqi:
                                 return rsp
                 except (aiohttp.ClientError, TimeoutError, AlthermaConnectionError, ValueError) as err:
-                    _LOGGER.debug("Request to %s failed (%s), reconnecting", to, err)
+                    _LOGGER.debug("Request to %s failed (%s), reconnecting", to, repr(err))
                     last_err = err
                     await self.close()
-            raise AlthermaConnectionError(f"{to}: {last_err}") from last_err
+            raise AlthermaConnectionError(f"{to}: {last_err!r}") from last_err
 
     # ------------------------------------------------------------------ reads
 
     async def get_latest(self, path: str) -> Any:
         """Return the latest content of a container under MNAE, or None if empty."""
         rsp = await self.request(f"{MNAE}/{path}/la")
-        if rsp.get("rsc") != 2000:
+        if rsp.get("rsc") in RSC_ABSENT:
             return None
+        if rsp.get("rsc") != 2000:
+            raise AlthermaError(f"Reading {path} failed: rsc={rsp.get('rsc')}")
         cin = rsp.get("pc", {}).get("m2m:cin")
         return _parse_con(cin.get("con")) if cin else None
 
@@ -119,14 +122,17 @@ class AlthermaClient:
         """Walk the MNAE tree.
 
         Returns ({unit: label}, [leaf container paths relative to MNAE]).
+        Raises when a node fails, so a half-read tree is never used.
         """
         units: dict[str, str] = {}
         leaves: list[str] = []
 
         async def walk(rel: str) -> None:
             rsp = await self.request(f"{MNAE}/{rel}" if rel else MNAE, rcn=4)
-            if rsp.get("rsc") != 2000:
+            if rel and rsp.get("rsc") in RSC_ABSENT:
                 return
+            if rsp.get("rsc") != 2000:
+                raise AlthermaError(f"Discovering {rel or 'MNAE'} failed: rsc={rsp.get('rsc')}")
             node = next(iter(rsp.get("pc", {}).values()), {})
             if rel and "/" not in rel:
                 units[rel] = node.get("lbl", "")
@@ -137,10 +143,21 @@ class AlthermaClient:
                 await walk(f"{rel}/{kid}" if rel else kid)
 
         await walk("")
+        if not units:
+            raise AlthermaError("The adapter reports no units")
         return units, leaves
 
     async def fetch(self, paths: list[str]) -> dict[str, Any]:
-        return {path: await self.get_latest(path) for path in paths}
+        """Read several containers; the ones that fail are left out of the result."""
+        values: dict[str, Any] = {}
+        for path in paths:
+            try:
+                values[path] = await self.get_latest(path)
+            except AlthermaConnectionError:
+                raise
+            except AlthermaError as err:
+                _LOGGER.debug("%s", err)
+        return values
 
     # ----------------------------------------------------------------- writes
 

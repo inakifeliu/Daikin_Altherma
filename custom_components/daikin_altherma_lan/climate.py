@@ -40,7 +40,7 @@ class AlthermaClimate(AlthermaEntity, ClimateEntity):
 
     _attr_name = None
     _attr_translation_key = "space_heating"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.5
 
     def __init__(self, coordinator: AlthermaCoordinator, unit: str) -> None:
@@ -54,17 +54,21 @@ class AlthermaClimate(AlthermaEntity, ClimateEntity):
         self._attr_supported_features = features
 
     @property
-    def _is_on(self) -> bool:
-        return self.val("Operation/Power") == "on"
+    def _is_on(self) -> bool | None:
+        return as_bool(self.val("Operation/Power"))
 
     @property
     def hvac_mode(self) -> HVACMode | None:
+        if self._is_on is None:
+            return None
         if not self._is_on:
             return HVACMode.OFF
         return MODE_TO_HVAC.get(self.val("Operation/OperationMode"))
 
     @property
     def hvac_action(self) -> HVACAction | None:
+        if self._is_on is None:
+            return None
         if not self._is_on:
             return HVACAction.OFF
         if not as_bool(self.val("UnitStatus/ActiveState")):
@@ -73,11 +77,11 @@ class AlthermaClimate(AlthermaEntity, ClimateEntity):
         return HVACAction.COOLING if current == "cooling" else HVACAction.HEATING
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self.val("Sensor/IndoorTemperature")
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self.val("Operation/TargetTemperature") if self._has_target else None
 
     @property

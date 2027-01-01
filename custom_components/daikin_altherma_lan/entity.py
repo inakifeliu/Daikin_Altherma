@@ -28,6 +28,12 @@ def as_bool(value: Any) -> bool | None:
     return str(value).lower() in ("1", "true", "on")
 
 
+def error_code(value: Any) -> str:
+    """Error code without padding, or an empty string when there is none."""
+    code = "" if value is None else str(value).strip()
+    return "" if code == "--" else code
+
+
 def unit_device_info(coordinator: AlthermaCoordinator, unit: str) -> DeviceInfo:
     """One HA device per adapter unit: gateway, space heating and DHW tank."""
     uid = coordinator.config_entry.unique_id

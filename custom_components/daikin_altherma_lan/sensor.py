@@ -19,12 +19,17 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import WEEKDAYS
 from .coordinator import AlthermaConfigEntry, AlthermaCoordinator
-from .entity import ADAPTER, DHW, HEATING, AlthermaEntity, unit_of
+from .entity import ADAPTER, DHW, HEATING, AlthermaEntity, error_code, unit_of
 from .schedule import fmt_time
 
 
 def _empty_none(v: Any) -> Any:
     return None if v in ("", "--") else v
+
+
+def _error_code(v: Any) -> str | None:
+    """Error code as sent by the adapter, which leaves it empty when there is none."""
+    return None if v is None else error_code(v) or "no_error"
 
 
 def _gateway_time(v: Any) -> datetime | None:
@@ -137,7 +142,7 @@ SENSORS: tuple[AlthermaSensorDescription, ...] = (
     _text("operation_mode_current", HEATING, "Operation/OperationModeCurrent"),
     _text("weather_dependent_state", HEATING, "UnitStatus/WeatherDependentState"),
     _text("control_mode", HEATING, "UnitStatus/ControlModeState"),
-    _text("error_code", HEATING, "Error"),
+    _text("error_code", HEATING, "Error", value_fn=_error_code),
     _diag("indoor_software", HEATING, "UnitInfo/Version/IndoorSoftware"),
     _diag("indoor_settings", HEATING, "UnitInfo/Version/IndoorSettings"),
     _diag("outdoor_software", HEATING, "UnitInfo/Version/OutdoorSoftware"),
@@ -152,7 +157,7 @@ SENSORS: tuple[AlthermaSensorDescription, ...] = (
     _temp("dhw_setpoint", DHW, "Operation/DomesticHotWaterTemperatureHeating"),
     _text("dhw_control_mode", DHW, "UnitStatus/ControlMode"),
     _text("dhw_next_schedule", DHW, "Schedule/Next", value_fn=_next_schedule, attrs_fn=_next_schedule_attrs),
-    _text("dhw_error_code", DHW, "Error"),
+    _text("dhw_error_code", DHW, "Error", value_fn=_error_code),
     # Adapter
     _diag("ip_address", ADAPTER, "NetworkSettings", value_fn=_network_ip, attrs_fn=_network_attrs),
     _diag(
@@ -164,7 +169,7 @@ SENSORS: tuple[AlthermaSensorDescription, ...] = (
           state_class=SensorStateClass.TOTAL_INCREASING),
     _diag("websocket_disconnects", ADAPTER, "ErrorLog", value_fn=_errorlog("websock_disconnected"),
           state_class=SensorStateClass.TOTAL_INCREASING),
-    _diag("gateway_error_code", ADAPTER, "Error"),
+    _diag("gateway_error_code", ADAPTER, "Error", value_fn=_error_code),
     _diag("gateway_time", ADAPTER, "DateTime", value_fn=_gateway_time,
           device_class=SensorDeviceClass.TIMESTAMP, entity_registry_enabled_default=False),
 )

@@ -33,7 +33,7 @@ class AlthermaWaterHeater(AlthermaEntity, WaterHeaterEntity):
 
     _attr_name = None
     _attr_translation_key = "dhw"
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_precision = PRECISION_WHOLE
     _attr_supported_features = (
         WaterHeaterEntityFeature.TARGET_TEMPERATURE
@@ -53,16 +53,18 @@ class AlthermaWaterHeater(AlthermaEntity, WaterHeaterEntity):
         )
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self.val("Sensor/TankTemperature")
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self.val("Operation/TargetTemperature")
 
     @property
     def current_operation(self) -> str | None:
-        if self.val("Operation/Power") != "on":
+        if (is_on := as_bool(self.val("Operation/Power"))) is None:
+            return None
+        if not is_on:
             return STATE_OFF
         if self._has_powerful and as_bool(self.val("Operation/Powerful")):
             return STATE_PERFORMANCE

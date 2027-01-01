@@ -3,120 +3,171 @@
     "step": {
       "user": {
         "title": "Daikin Altherma LAN adapter",
-        "description": "IP address or hostname of the BRP069A61/A62 adapter.",
+        "description": "IP address or host name of the BRP069A61/A62 adapter.",
+        "data": {
+          "host": "Host"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the adapter address",
+        "description": "New IP address or host name of the same adapter. The entities are kept.",
         "data": {
           "host": "Host"
         }
       }
     },
     "error": {
-      "cannot_connect": "Cannot connect to the adapter. Check the IP and that port 80 is reachable."
+      "cannot_connect": "Cannot connect to the adapter. Check the address and that port 80 is reachable."
     },
     "abort": {
-      "already_configured": "This adapter is already configured."
+      "already_configured": "This adapter is already configured.",
+      "reconfigure_successful": "The adapter address was changed.",
+      "wrong_device": "There is a different adapter at this address."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Options",
+        "description": "Choose where to get a message when the heat pump reports an error. Nothing is sent if no device is chosen.",
         "data": {
+          "notify_targets": "Devices that get the notifications",
+          "notify_resolved": "Notify when the error is resolved",
+          "notify_warnings": "Also send minor warnings from the heat pump",
+          "notify_offline": "Notify when the connection is lost for 10 minutes",
           "scan_interval": "Polling interval (seconds)"
         }
       }
     }
   },
+  "common": {
+    "title_error": "Heat pump error",
+    "title_warning": "Heat pump warning",
+    "title_resolved": "Heat pump error resolved",
+    "title_offline": "Heat pump offline",
+    "title_online": "Heat pump back online",
+    "title_test": "Heat pump test",
+    "error_code": "{unit}: error code {code}",
+    "error_without_code": "{unit}: error without a code",
+    "emergency": "{unit}: emergency state",
+    "warning": "{unit}: heat pump warning",
+    "resolved": "{unit}: there are no more errors.",
+    "offline": "Home Assistant has not been able to reach the adapter for over 10 minutes.",
+    "online": "Home Assistant can reach the adapter again.",
+    "test": "Error notifications will arrive on this device."
+  },
+  "exceptions": {
+    "no_notify_targets": {
+      "message": "First choose a device in the options of the integration."
+    },
+    "notify_failed": {
+      "message": "The notification could not be sent to any device. Check the log."
+    }
+  },
   "entity": {
     "sensor": {
       "indoor_temperature": {
-        "name": "Indoor temperature"
+        "name": "Indoor temp."
       },
       "outdoor_temperature": {
-        "name": "Outdoor temperature"
+        "name": "Outdoor temp."
       },
       "leaving_water_temperature": {
-        "name": "Leaving water temperature"
+        "name": "Flow temp."
       },
       "lwt_target_heating": {
-        "name": "Leaving water setpoint heating"
+        "name": "Heating target"
       },
       "lwt_target_cooling": {
-        "name": "Leaving water setpoint cooling"
+        "name": "Cooling target"
       },
       "lwt_target_auto": {
-        "name": "Leaving water setpoint auto"
+        "name": "Auto target"
       },
       "operation_mode_current": {
-        "name": "Current operation mode"
+        "name": "Current mode",
+        "state": {
+          "heating": "Heating",
+          "cooling": "Cooling"
+        }
       },
       "weather_dependent_state": {
-        "name": "Weather dependent"
+        "name": "Weather curve"
       },
       "control_mode": {
         "name": "Control mode"
       },
       "error_code": {
-        "name": "Error code"
-      },
-      "indoor_software": {
-        "name": "Indoor unit software"
-      },
-      "indoor_settings": {
-        "name": "Indoor unit settings"
-      },
-      "outdoor_software": {
-        "name": "Outdoor unit software"
-      },
-      "remocon_software": {
-        "name": "User interface software"
-      },
-      "remocon_settings": {
-        "name": "User interface settings"
-      },
-      "energy_heating_today": {
-        "name": "Heating energy today"
-      },
-      "energy_heating_this_year": {
-        "name": "Heating energy this year"
-      },
-      "energy_cooling_today": {
-        "name": "Cooling energy today"
-      },
-      "energy_cooling_this_year": {
-        "name": "Cooling energy this year"
-      },
-      "tank_temperature": {
-        "name": "Tank temperature"
-      },
-      "dhw_setpoint": {
-        "name": "Hot water setpoint"
-      },
-      "dhw_control_mode": {
-        "name": "Hot water control mode"
-      },
-      "dhw_next_schedule": {
-        "name": "Next scheduled change"
+        "name": "Error code",
+        "state": {
+          "no_error": "No error"
+        }
       },
       "dhw_error_code": {
-        "name": "Error code"
+        "name": "Error code",
+        "state": {
+          "no_error": "No error"
+        }
+      },
+      "gateway_error_code": {
+        "name": "Error code",
+        "state": {
+          "no_error": "No error"
+        }
+      },
+      "indoor_software": {
+        "name": "Indoor software"
+      },
+      "indoor_settings": {
+        "name": "Indoor settings"
+      },
+      "outdoor_software": {
+        "name": "Outdoor software"
+      },
+      "remocon_software": {
+        "name": "Remote software"
+      },
+      "remocon_settings": {
+        "name": "Remote settings"
+      },
+      "energy_heating_today": {
+        "name": "Heating today"
+      },
+      "energy_heating_this_year": {
+        "name": "Heating this year"
+      },
+      "energy_cooling_today": {
+        "name": "Cooling today"
+      },
+      "energy_cooling_this_year": {
+        "name": "Cooling this year"
+      },
+      "tank_temperature": {
+        "name": "Tank temp."
+      },
+      "dhw_setpoint": {
+        "name": "DHW target"
+      },
+      "dhw_control_mode": {
+        "name": "Control mode"
+      },
+      "dhw_next_schedule": {
+        "name": "Next change"
       },
       "ip_address": {
         "name": "IP address"
       },
       "p1p2_rx_errors": {
-        "name": "P1P2 receive errors"
+        "name": "P1P2 RX errors"
       },
       "p1p2_tx_errors": {
-        "name": "P1P2 transmit errors"
+        "name": "P1P2 TX errors"
       },
       "websocket_disconnects": {
         "name": "Cloud disconnects"
       },
-      "gateway_error_code": {
-        "name": "Error code"
-      },
       "gateway_time": {
-        "name": "Adapter clock"
+        "name": "Clock"
       }
     },
     "binary_sensor": {
@@ -139,13 +190,13 @@
         "name": "Holiday mode"
       },
       "target_overruled": {
-        "name": "Setpoint overruled"
+        "name": "Target overruled"
       },
       "dhw_error": {
         "name": "Error"
       },
       "dhw_active": {
-        "name": "Heating tank"
+        "name": "Heating up"
       },
       "dhw_reheat": {
         "name": "Reheat"
@@ -163,13 +214,13 @@
         "name": "Holiday mode"
       },
       "dhw_target_overruled": {
-        "name": "Setpoint overruled"
+        "name": "Target overruled"
       },
       "dhw_weather_dependent": {
-        "name": "Weather dependent"
+        "name": "Weather curve"
       },
       "gateway_error": {
-        "name": "Adapter error"
+        "name": "Error"
       }
     },
     "climate": {
@@ -184,17 +235,20 @@
     },
     "number": {
       "lwt_offset_heating": {
-        "name": "Leaving water offset heating"
+        "name": "Heating offset"
       },
       "lwt_offset_cooling": {
-        "name": "Leaving water offset cooling"
+        "name": "Cooling offset"
       },
       "lwt_offset_auto": {
-        "name": "Leaving water offset auto"
+        "name": "Auto offset"
       }
     },
     "switch": {
       "power": {
+        "name": "Power"
+      },
+      "dhw_power": {
         "name": "Power"
       },
       "dhw_powerful": {
@@ -219,10 +273,10 @@
       "dhw_schedule": {
         "name": "Active schedule",
         "state": {
-          "program_1": "Program 1",
-          "program_2": "Program 2",
-          "program_3": "Program 3",
-          "program_4": "Program 4"
+          "program_1": "Schedule 1",
+          "program_2": "Schedule 2",
+          "program_3": "Schedule 3",
+          "program_4": "Schedule 4"
         }
       }
     },
@@ -236,7 +290,10 @@
     },
     "button": {
       "reboot": {
-        "name": "Restart adapter"
+        "name": "Restart"
+      },
+      "test_notification": {
+        "name": "Test notification"
       }
     }
   }

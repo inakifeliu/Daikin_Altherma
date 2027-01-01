@@ -5,118 +5,169 @@
         "title": "Adaptador LAN Daikin Altherma",
         "description": "Adreça IP o nom de l'adaptador BRP069A61/A62.",
         "data": {
-          "host": "Host"
+          "host": "Adreça"
+        }
+      },
+      "reconfigure": {
+        "title": "Canviar l'adreça de l'adaptador",
+        "description": "Nova adreça IP o nom del mateix adaptador. Les entitats es mantenen.",
+        "data": {
+          "host": "Adreça"
         }
       }
     },
     "error": {
-      "cannot_connect": "No es pot connectar amb l'adaptador. Comprova la IP i que el port 80 sigui accessible."
+      "cannot_connect": "No es pot connectar amb l'adaptador. Comprova l'adreça i que el port 80 sigui accessible."
     },
     "abort": {
-      "already_configured": "Aquest adaptador ja està configurat."
+      "already_configured": "Aquest adaptador ja està configurat.",
+      "reconfigure_successful": "S'ha canviat l'adreça de l'adaptador.",
+      "wrong_device": "En aquesta adreça hi ha un altre adaptador."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Opcions",
+        "description": "Tria on vols rebre un missatge quan la màquina doni un error. Si no tries cap dispositiu, no s'envia res.",
         "data": {
+          "notify_targets": "Dispositius que reben els avisos",
+          "notify_resolved": "Avisar quan l'error es resolgui",
+          "notify_warnings": "Enviar també els avisos lleus de la màquina",
+          "notify_offline": "Avisar si es perd la connexió durant 10 minuts",
           "scan_interval": "Interval de lectura (segons)"
         }
       }
     }
   },
+  "common": {
+    "title_error": "Error a l'aerotèrmia",
+    "title_warning": "Avís de l'aerotèrmia",
+    "title_resolved": "Error resolt a l'aerotèrmia",
+    "title_offline": "Aerotèrmia sense connexió",
+    "title_online": "Aerotèrmia connectada",
+    "title_test": "Prova de l'aerotèrmia",
+    "error_code": "{unit}: codi d'error {code}",
+    "error_without_code": "{unit}: error sense codi",
+    "emergency": "{unit}: estat d'emergència",
+    "warning": "{unit}: avís de la màquina",
+    "resolved": "{unit}: ja no hi ha cap error.",
+    "offline": "Fa més de 10 minuts que Home Assistant no pot connectar amb l'adaptador.",
+    "online": "Home Assistant torna a tenir connexió amb l'adaptador.",
+    "test": "Els avisos d'error t'arribaran en aquest dispositiu."
+  },
+  "exceptions": {
+    "no_notify_targets": {
+      "message": "Primer tria un dispositiu a les opcions de la integració."
+    },
+    "notify_failed": {
+      "message": "No s'ha pogut enviar l'avís a cap dispositiu. Mira el registre."
+    }
+  },
   "entity": {
     "sensor": {
       "indoor_temperature": {
-        "name": "Temperatura interior"
+        "name": "Temp. interior"
       },
       "outdoor_temperature": {
-        "name": "Temperatura exterior"
+        "name": "Temp. exterior"
       },
       "leaving_water_temperature": {
-        "name": "Temperatura d'impulsió"
+        "name": "Temp. impulsió"
       },
       "lwt_target_heating": {
-        "name": "Consigna d'impulsió calefacció"
+        "name": "Consigna calor"
       },
       "lwt_target_cooling": {
-        "name": "Consigna d'impulsió refrigeració"
+        "name": "Consigna fred"
       },
       "lwt_target_auto": {
-        "name": "Consigna d'impulsió auto"
+        "name": "Consigna auto"
       },
       "operation_mode_current": {
-        "name": "Mode d'operació actual"
+        "name": "Mode actual",
+        "state": {
+          "heating": "Calefacció",
+          "cooling": "Refrigeració"
+        }
       },
       "weather_dependent_state": {
-        "name": "Dependència climàtica"
+        "name": "Corba climàtica"
       },
       "control_mode": {
         "name": "Mode de control"
       },
       "error_code": {
-        "name": "Codi d'error"
+        "name": "Codi d'error",
+        "state": {
+          "no_error": "Cap error"
+        }
+      },
+      "dhw_error_code": {
+        "name": "Codi d'error",
+        "state": {
+          "no_error": "Cap error"
+        }
+      },
+      "gateway_error_code": {
+        "name": "Codi d'error",
+        "state": {
+          "no_error": "Cap error"
+        }
       },
       "indoor_software": {
-        "name": "Software unitat interior"
+        "name": "Software interior"
       },
       "indoor_settings": {
-        "name": "Configuració unitat interior"
+        "name": "Config. interior"
       },
       "outdoor_software": {
-        "name": "Software unitat exterior"
+        "name": "Software exterior"
       },
       "remocon_software": {
-        "name": "Software del controlador"
+        "name": "Software comandament"
       },
       "remocon_settings": {
-        "name": "Configuració del controlador"
+        "name": "Config. comandament"
       },
       "energy_heating_today": {
-        "name": "Energia calefacció avui"
+        "name": "Consum calor avui"
       },
       "energy_heating_this_year": {
-        "name": "Energia calefacció aquest any"
+        "name": "Consum calor any"
       },
       "energy_cooling_today": {
-        "name": "Energia refrigeració avui"
+        "name": "Consum fred avui"
       },
       "energy_cooling_this_year": {
-        "name": "Energia refrigeració aquest any"
+        "name": "Consum fred any"
       },
       "tank_temperature": {
-        "name": "Temperatura del dipòsit"
+        "name": "Temp. dipòsit"
       },
       "dhw_setpoint": {
         "name": "Consigna ACS"
       },
       "dhw_control_mode": {
-        "name": "Mode de control ACS"
+        "name": "Mode de control"
       },
       "dhw_next_schedule": {
-        "name": "Proper canvi programat"
-      },
-      "dhw_error_code": {
-        "name": "Codi d'error"
+        "name": "Proper canvi"
       },
       "ip_address": {
         "name": "Adreça IP"
       },
       "p1p2_rx_errors": {
-        "name": "Errors de recepció P1P2"
+        "name": "Errors RX P1P2"
       },
       "p1p2_tx_errors": {
-        "name": "Errors de transmissió P1P2"
+        "name": "Errors TX P1P2"
       },
       "websocket_disconnects": {
-        "name": "Desconnexions del núvol"
-      },
-      "gateway_error_code": {
-        "name": "Codi d'error"
+        "name": "Talls del núvol"
       },
       "gateway_time": {
-        "name": "Rellotge de l'adaptador"
+        "name": "Rellotge"
       }
     },
     "binary_sensor": {
@@ -139,13 +190,13 @@
         "name": "Mode vacances"
       },
       "target_overruled": {
-        "name": "Consigna sobreescrita"
+        "name": "Consigna forçada"
       },
       "dhw_error": {
         "name": "Error"
       },
       "dhw_active": {
-        "name": "Escalfant dipòsit"
+        "name": "Escalfant"
       },
       "dhw_reheat": {
         "name": "Recalfament"
@@ -163,13 +214,13 @@
         "name": "Mode vacances"
       },
       "dhw_target_overruled": {
-        "name": "Consigna sobreescrita"
+        "name": "Consigna forçada"
       },
       "dhw_weather_dependent": {
-        "name": "Dependència climàtica"
+        "name": "Corba climàtica"
       },
       "gateway_error": {
-        "name": "Error de l'adaptador"
+        "name": "Error"
       }
     },
     "climate": {
@@ -184,21 +235,24 @@
     },
     "number": {
       "lwt_offset_heating": {
-        "name": "Desplaçament impulsió calefacció"
+        "name": "Ajust calor"
       },
       "lwt_offset_cooling": {
-        "name": "Desplaçament impulsió refrigeració"
+        "name": "Ajust fred"
       },
       "lwt_offset_auto": {
-        "name": "Desplaçament impulsió auto"
+        "name": "Ajust auto"
       }
     },
     "switch": {
       "power": {
         "name": "Engegar/parar"
       },
+      "dhw_power": {
+        "name": "Engegar/parar"
+      },
       "dhw_powerful": {
-        "name": "Powerful (escalfament ràpid)"
+        "name": "Powerful"
       },
       "holiday": {
         "name": "Mode vacances"
@@ -236,7 +290,10 @@
     },
     "button": {
       "reboot": {
-        "name": "Reiniciar adaptador"
+        "name": "Reiniciar"
+      },
+      "test_notification": {
+        "name": "Avís de prova"
       }
     }
   }

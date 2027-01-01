@@ -32,9 +32,5 @@ jobs:
         with:
           python-version: "3.14"
           enable-cache: false
-      - run: uv venv && uv pip install pytest-homeassistant-custom-component
-      # Use the library versions that this Home Assistant release pins
-      - run: |
-          constraints=$(ls .venv/lib/python*/site-packages/homeassistant/package_constraints.txt)
-          uv pip install -c "$constraints" habluetooth
+      - run: uv venv && uv pip install pytest-homeassistant
       - run: uv run --no-project pytest -q

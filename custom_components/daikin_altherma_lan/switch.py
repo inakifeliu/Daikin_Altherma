@@ -1,4 +1,4 @@
-"""Switches: heating/cooling power, DHW powerful, holiday mode and child lock."""
+"""Switches: heating/cooling and DHW power, DHW powerful, holiday mode and child lock."""
 
 from __future__ import annotations
 
@@ -25,6 +25,10 @@ class AlthermaSwitchDescription(SwitchEntityDescription):
 SWITCHES: tuple[AlthermaSwitchDescription, ...] = (
     AlthermaSwitchDescription(
         key="power", translation_key="power", unit_kind=HEATING, path="Operation/Power",
+        on_value="on", off_value="standby", icon="mdi:power",
+    ),
+    AlthermaSwitchDescription(
+        key="dhw_power", translation_key="dhw_power", unit_kind=DHW, path="Operation/Power",
         on_value="on", off_value="standby", icon="mdi:power",
     ),
     AlthermaSwitchDescription(

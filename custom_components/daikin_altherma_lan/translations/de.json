@@ -1,0 +1,300 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Daikin Altherma LAN-Adapter",
+        "description": "IP-Adresse oder Name des Adapters BRP069A61/A62.",
+        "data": {
+          "host": "Host"
+        }
+      },
+      "reconfigure": {
+        "title": "Adresse des Adapters ändern",
+        "description": "Neue IP-Adresse oder neuer Name desselben Adapters. Die Entitäten bleiben erhalten.",
+        "data": {
+          "host": "Host"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zum Adapter. Prüfe die Adresse und ob Port 80 erreichbar ist."
+    },
+    "abort": {
+      "already_configured": "Dieser Adapter ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Adresse des Adapters wurde geändert.",
+      "wrong_device": "Unter dieser Adresse befindet sich ein anderer Adapter."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "description": "Wähle, wohin eine Nachricht gesendet wird, wenn die Wärmepumpe einen Fehler meldet. Ohne ausgewähltes Gerät wird nichts gesendet.",
+        "data": {
+          "notify_targets": "Geräte für Benachrichtigungen",
+          "notify_resolved": "Benachrichtigen, wenn der Fehler behoben ist",
+          "notify_warnings": "Auch leichte Warnungen senden",
+          "notify_offline": "Benachrichtigen, wenn die Verbindung 10 Minuten fehlt",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    }
+  },
+  "common": {
+    "title_error": "Fehler der Wärmepumpe",
+    "title_warning": "Warnung der Wärmepumpe",
+    "title_resolved": "Fehler der Wärmepumpe behoben",
+    "title_offline": "Wärmepumpe nicht erreichbar",
+    "title_online": "Wärmepumpe wieder erreichbar",
+    "title_test": "Test der Wärmepumpe",
+    "error_code": "{unit}: Fehlercode {code}",
+    "error_without_code": "{unit}: Fehler ohne Code",
+    "emergency": "{unit}: Notbetrieb",
+    "warning": "{unit}: Warnung der Anlage",
+    "resolved": "{unit}: Es liegt kein Fehler mehr vor.",
+    "offline": "Home Assistant erreicht den Adapter seit über 10 Minuten nicht.",
+    "online": "Home Assistant erreicht den Adapter wieder.",
+    "test": "Fehlermeldungen kommen auf diesem Gerät an."
+  },
+  "exceptions": {
+    "no_notify_targets": {
+      "message": "Wähle zuerst in den Optionen der Integration ein Gerät aus."
+    },
+    "notify_failed": {
+      "message": "Die Benachrichtigung konnte an kein Gerät gesendet werden. Sieh im Protokoll nach."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "indoor_temperature": {
+        "name": "Innentemperatur"
+      },
+      "outdoor_temperature": {
+        "name": "Außentemperatur"
+      },
+      "leaving_water_temperature": {
+        "name": "Vorlauftemperatur"
+      },
+      "lwt_target_heating": {
+        "name": "Sollwert Heizen"
+      },
+      "lwt_target_cooling": {
+        "name": "Sollwert Kühlen"
+      },
+      "lwt_target_auto": {
+        "name": "Sollwert Auto"
+      },
+      "operation_mode_current": {
+        "name": "Aktueller Modus",
+        "state": {
+          "heating": "Heizen",
+          "cooling": "Kühlen"
+        }
+      },
+      "weather_dependent_state": {
+        "name": "Heizkurve"
+      },
+      "control_mode": {
+        "name": "Regelungsart"
+      },
+      "error_code": {
+        "name": "Fehlercode",
+        "state": {
+          "no_error": "Kein Fehler"
+        }
+      },
+      "dhw_error_code": {
+        "name": "Fehlercode",
+        "state": {
+          "no_error": "Kein Fehler"
+        }
+      },
+      "gateway_error_code": {
+        "name": "Fehlercode",
+        "state": {
+          "no_error": "Kein Fehler"
+        }
+      },
+      "indoor_software": {
+        "name": "Software innen"
+      },
+      "indoor_settings": {
+        "name": "Konfig. innen"
+      },
+      "outdoor_software": {
+        "name": "Software außen"
+      },
+      "remocon_software": {
+        "name": "Software Bedienung"
+      },
+      "remocon_settings": {
+        "name": "Konfig. Bedienung"
+      },
+      "energy_heating_today": {
+        "name": "Heizen heute"
+      },
+      "energy_heating_this_year": {
+        "name": "Heizen dieses Jahr"
+      },
+      "energy_cooling_today": {
+        "name": "Kühlen heute"
+      },
+      "energy_cooling_this_year": {
+        "name": "Kühlen dieses Jahr"
+      },
+      "tank_temperature": {
+        "name": "Speichertemperatur"
+      },
+      "dhw_setpoint": {
+        "name": "Sollwert Warmwasser"
+      },
+      "dhw_control_mode": {
+        "name": "Regelungsart"
+      },
+      "dhw_next_schedule": {
+        "name": "Nächste Schaltzeit"
+      },
+      "ip_address": {
+        "name": "IP-Adresse"
+      },
+      "p1p2_rx_errors": {
+        "name": "P1P2-RX-Fehler"
+      },
+      "p1p2_tx_errors": {
+        "name": "P1P2-TX-Fehler"
+      },
+      "websocket_disconnects": {
+        "name": "Cloud-Abbrüche"
+      },
+      "gateway_time": {
+        "name": "Uhr"
+      }
+    },
+    "binary_sensor": {
+      "error": {
+        "name": "Fehler"
+      },
+      "active": {
+        "name": "Aktiv"
+      },
+      "warning": {
+        "name": "Warnung"
+      },
+      "emergency": {
+        "name": "Notbetrieb"
+      },
+      "installer_mode": {
+        "name": "Installateurmodus"
+      },
+      "holiday_mode": {
+        "name": "Urlaubsmodus"
+      },
+      "target_overruled": {
+        "name": "Sollwert übersteuert"
+      },
+      "dhw_error": {
+        "name": "Fehler"
+      },
+      "dhw_active": {
+        "name": "Heizt auf"
+      },
+      "dhw_reheat": {
+        "name": "Nachheizen"
+      },
+      "dhw_warning": {
+        "name": "Warnung"
+      },
+      "dhw_emergency": {
+        "name": "Notbetrieb"
+      },
+      "dhw_installer_mode": {
+        "name": "Installateurmodus"
+      },
+      "dhw_holiday_mode": {
+        "name": "Urlaubsmodus"
+      },
+      "dhw_target_overruled": {
+        "name": "Sollwert übersteuert"
+      },
+      "dhw_weather_dependent": {
+        "name": "Heizkurve"
+      },
+      "gateway_error": {
+        "name": "Fehler"
+      }
+    },
+    "climate": {
+      "space_heating": {
+        "name": "Raumheizung"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "Warmwasser"
+      }
+    },
+    "number": {
+      "lwt_offset_heating": {
+        "name": "Korrektur Heizen"
+      },
+      "lwt_offset_cooling": {
+        "name": "Korrektur Kühlen"
+      },
+      "lwt_offset_auto": {
+        "name": "Korrektur Auto"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Ein/Aus"
+      },
+      "dhw_power": {
+        "name": "Ein/Aus"
+      },
+      "dhw_powerful": {
+        "name": "Powerful"
+      },
+      "holiday": {
+        "name": "Urlaubsmodus"
+      },
+      "child_lock": {
+        "name": "Kindersicherung"
+      }
+    },
+    "select": {
+      "operation_mode": {
+        "name": "Betriebsart",
+        "state": {
+          "heating": "Heizen",
+          "cooling": "Kühlen",
+          "auto": "Automatik"
+        }
+      },
+      "dhw_schedule": {
+        "name": "Aktives Programm",
+        "state": {
+          "program_1": "Programm 1",
+          "program_2": "Programm 2",
+          "program_3": "Programm 3",
+          "program_4": "Programm 4"
+        }
+      }
+    },
+    "date": {
+      "holiday_start": {
+        "name": "Urlaubsbeginn"
+      },
+      "holiday_end": {
+        "name": "Urlaubsende"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Neu starten"
+      },
+      "test_notification": {
+        "name": "Testnachricht"
+      }
+    }
+  }
+}

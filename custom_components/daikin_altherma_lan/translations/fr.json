@@ -1,0 +1,300 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaptateur LAN Daikin Altherma",
+        "description": "Adresse IP ou nom de l'adaptateur BRP069A61/A62.",
+        "data": {
+          "host": "Hôte"
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier l'adresse de l'adaptateur",
+        "description": "Nouvelle adresse IP ou nouveau nom du même adaptateur. Les entités sont conservées.",
+        "data": {
+          "host": "Hôte"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connexion à l'adaptateur impossible. Vérifiez l'adresse et que le port 80 est accessible."
+    },
+    "abort": {
+      "already_configured": "Cet adaptateur est déjà configuré.",
+      "reconfigure_successful": "L'adresse de l'adaptateur a été modifiée.",
+      "wrong_device": "Un autre adaptateur se trouve à cette adresse."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Choisissez où recevoir un message lorsque la machine signale une erreur. Sans appareil choisi, rien n'est envoyé.",
+        "data": {
+          "notify_targets": "Appareils qui reçoivent les alertes",
+          "notify_resolved": "Prévenir lorsque l'erreur est résolue",
+          "notify_warnings": "Envoyer aussi les avertissements mineurs",
+          "notify_offline": "Prévenir si la connexion est perdue pendant 10 minutes",
+          "scan_interval": "Intervalle de lecture (secondes)"
+        }
+      }
+    }
+  },
+  "common": {
+    "title_error": "Erreur de la pompe à chaleur",
+    "title_warning": "Avertissement de la pompe à chaleur",
+    "title_resolved": "Erreur de la pompe à chaleur résolue",
+    "title_offline": "Pompe à chaleur hors ligne",
+    "title_online": "Pompe à chaleur de nouveau en ligne",
+    "title_test": "Test de la pompe à chaleur",
+    "error_code": "{unit} : code d'erreur {code}",
+    "error_without_code": "{unit} : erreur sans code",
+    "emergency": "{unit} : état d'urgence",
+    "warning": "{unit} : avertissement de la machine",
+    "resolved": "{unit} : plus aucune erreur.",
+    "offline": "Home Assistant ne parvient plus à joindre l'adaptateur depuis plus de 10 minutes.",
+    "online": "Home Assistant peut de nouveau joindre l'adaptateur.",
+    "test": "Les alertes d'erreur arriveront sur cet appareil."
+  },
+  "exceptions": {
+    "no_notify_targets": {
+      "message": "Choisissez d'abord un appareil dans les options de l'intégration."
+    },
+    "notify_failed": {
+      "message": "L'alerte n'a pu être envoyée à aucun appareil. Consultez le journal."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "indoor_temperature": {
+        "name": "Temp. intérieure"
+      },
+      "outdoor_temperature": {
+        "name": "Temp. extérieure"
+      },
+      "leaving_water_temperature": {
+        "name": "Temp. de départ"
+      },
+      "lwt_target_heating": {
+        "name": "Consigne chaud"
+      },
+      "lwt_target_cooling": {
+        "name": "Consigne froid"
+      },
+      "lwt_target_auto": {
+        "name": "Consigne auto"
+      },
+      "operation_mode_current": {
+        "name": "Mode actuel",
+        "state": {
+          "heating": "Chauffage",
+          "cooling": "Refroidissement"
+        }
+      },
+      "weather_dependent_state": {
+        "name": "Loi d'eau"
+      },
+      "control_mode": {
+        "name": "Mode de contrôle"
+      },
+      "error_code": {
+        "name": "Code d'erreur",
+        "state": {
+          "no_error": "Aucune erreur"
+        }
+      },
+      "dhw_error_code": {
+        "name": "Code d'erreur",
+        "state": {
+          "no_error": "Aucune erreur"
+        }
+      },
+      "gateway_error_code": {
+        "name": "Code d'erreur",
+        "state": {
+          "no_error": "Aucune erreur"
+        }
+      },
+      "indoor_software": {
+        "name": "Logiciel intérieur"
+      },
+      "indoor_settings": {
+        "name": "Config. intérieure"
+      },
+      "outdoor_software": {
+        "name": "Logiciel extérieur"
+      },
+      "remocon_software": {
+        "name": "Logiciel commande"
+      },
+      "remocon_settings": {
+        "name": "Config. commande"
+      },
+      "energy_heating_today": {
+        "name": "Conso. chaud jour"
+      },
+      "energy_heating_this_year": {
+        "name": "Conso. chaud année"
+      },
+      "energy_cooling_today": {
+        "name": "Conso. froid jour"
+      },
+      "energy_cooling_this_year": {
+        "name": "Conso. froid année"
+      },
+      "tank_temperature": {
+        "name": "Temp. ballon"
+      },
+      "dhw_setpoint": {
+        "name": "Consigne ECS"
+      },
+      "dhw_control_mode": {
+        "name": "Mode de contrôle"
+      },
+      "dhw_next_schedule": {
+        "name": "Prochain changement"
+      },
+      "ip_address": {
+        "name": "Adresse IP"
+      },
+      "p1p2_rx_errors": {
+        "name": "Erreurs RX P1P2"
+      },
+      "p1p2_tx_errors": {
+        "name": "Erreurs TX P1P2"
+      },
+      "websocket_disconnects": {
+        "name": "Coupures du cloud"
+      },
+      "gateway_time": {
+        "name": "Horloge"
+      }
+    },
+    "binary_sensor": {
+      "error": {
+        "name": "Erreur"
+      },
+      "active": {
+        "name": "Actif"
+      },
+      "warning": {
+        "name": "Avertissement"
+      },
+      "emergency": {
+        "name": "Urgence"
+      },
+      "installer_mode": {
+        "name": "Mode installateur"
+      },
+      "holiday_mode": {
+        "name": "Mode vacances"
+      },
+      "target_overruled": {
+        "name": "Consigne forcée"
+      },
+      "dhw_error": {
+        "name": "Erreur"
+      },
+      "dhw_active": {
+        "name": "En chauffe"
+      },
+      "dhw_reheat": {
+        "name": "Réchauffage"
+      },
+      "dhw_warning": {
+        "name": "Avertissement"
+      },
+      "dhw_emergency": {
+        "name": "Urgence"
+      },
+      "dhw_installer_mode": {
+        "name": "Mode installateur"
+      },
+      "dhw_holiday_mode": {
+        "name": "Mode vacances"
+      },
+      "dhw_target_overruled": {
+        "name": "Consigne forcée"
+      },
+      "dhw_weather_dependent": {
+        "name": "Loi d'eau"
+      },
+      "gateway_error": {
+        "name": "Erreur"
+      }
+    },
+    "climate": {
+      "space_heating": {
+        "name": "Chauffage"
+      }
+    },
+    "water_heater": {
+      "dhw": {
+        "name": "ECS"
+      }
+    },
+    "number": {
+      "lwt_offset_heating": {
+        "name": "Ajust. chaud"
+      },
+      "lwt_offset_cooling": {
+        "name": "Ajust. froid"
+      },
+      "lwt_offset_auto": {
+        "name": "Ajust. auto"
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Marche/arrêt"
+      },
+      "dhw_power": {
+        "name": "Marche/arrêt"
+      },
+      "dhw_powerful": {
+        "name": "Powerful"
+      },
+      "holiday": {
+        "name": "Mode vacances"
+      },
+      "child_lock": {
+        "name": "Sécurité enfants"
+      }
+    },
+    "select": {
+      "operation_mode": {
+        "name": "Mode",
+        "state": {
+          "heating": "Chauffage",
+          "cooling": "Refroidissement",
+          "auto": "Automatique"
+        }
+      },
+      "dhw_schedule": {
+        "name": "Programme actif",
+        "state": {
+          "program_1": "Programme 1",
+          "program_2": "Programme 2",
+          "program_3": "Programme 3",
+          "program_4": "Programme 4"
+        }
+      }
+    },
+    "date": {
+      "holiday_start": {
+        "name": "Début vacances"
+      },
+      "holiday_end": {
+        "name": "Fin vacances"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Redémarrer"
+      },
+      "test_notification": {
+        "name": "Alerte de test"
+      }
+    }
+  }
+}
